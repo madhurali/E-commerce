@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Community Join</title>
+    <style>
+        /* General Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Card Container (The dark box) */
+        .community-card {
+            background-color: #242933; /* Dark background from image */
+            color: #ffffff; /* White text */
+            padding: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            max-width: 900px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            overflow: hidden; 
+        }
+
+        /* Text Content */
+        .text-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .text-content h1 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            line-height: 1.4;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* Join Now Button Styling */
+        .join-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #63a63a; /* Green color */
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .join-button:hover {
+            background-color: #559132; /* Darker green on hover */
+        }
+
+        /* WhatsApp Mockup Area */
+        .mockup-container {
+            flex-shrink: 0;
+            width: 300px;
+            height: 300px;
+            position: relative;
+        }
+
+        /* Visual Placeholder for the image */
+        .mockup-image {
+            width: 100%;
+            height: 100%;
+            /* This is a placeholder for the actual phone image in your screenshot */
+            background-color: #333945; 
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            content: "[Image Placeholder for WhatsApp Chat]"; 
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .community-card {
+                flex-direction: column; 
+                padding: 30px;
+                text-align: center;
+            }
+
+            .text-content {
+                padding-right: 0;
+                padding-bottom: 30px;
+            }
+
+            .text-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .mockup-container {
+                width: 100%;
+                max-width: 250px;
+                height: 250px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="community-card">
+        <div class="text-content">
+            <h1>Join our whatsapp community for expert agronomy updates</h1>
+            
+            <a 
+                href="https://chat.whatsapp.com/IPwrXZ5xYvS3lQVBrZ0Izf?mode=wwt" 
+                class="join-button" 
+                target="_blank" 
+                rel="noopener noreferrer"
+            >
+                Join Now
+            </a>
+        </div>
+        
+        <div class="mockup-container">
+            <div class="mockup-image">
+                <img src="whats-image.jpg" alt="WhatsApp Community" class="mockup-image">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

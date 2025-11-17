@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriShop - Login & Registration</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="userLogin.css" />
+</head>
+
+<body>
+    <div class="container text-center mt-10">
+        <div class="logo text-4xl font-bold mb-4">AgriShop</div>
+        <button onclick="showLogin()" class="px-6 py-3 bg-green-600 text-white rounded-lg mr-4">Login</button>
+        <button onclick="showRegistration()" class="px-6 py-3 bg-gray-600 text-white rounded-lg">Sign Up</button>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-40 flex justify-center p-4">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+
+            <h2 class="text-2xl font-bold mb-4">Login</h2>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label>Email</label>
+                    <input id="login-email" type="email" class="w-full p-2 border rounded" required />
+                </div>
+                <div>
+                    <label>Password</label>
+                    <input id="login-password" type="password" class="w-full p-2 border rounded" required />
+                </div>
+
+                <button class="w-full bg-green-600 text-white py-2 rounded">Login</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-40 flex justify-center p-4">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+
+            <h2 class="text-2xl font-bold mb-4">Register</h2>
+
+            <form id="registration-form" class="space-y-4">
+                <div>
+                    <label>First Name</label>
+                    <input id="firstName" type="text" class="w-full p-2 border rounded" required />
+                </div>
+
+                <div>
+                    <label>Last Name</label>
+                    <input id="lastName" type="text" class="w-full p-2 border rounded" required />
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input id="reg-email" type="email" class="w-full p-2 border rounded" required />
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input id="phone" type="tel" class="w-full p-2 border rounded" required />
+                </div>
+
+                <div>
+                    <label>Password</label>
+                    <input id="reg-password" type="password" class="w-full p-2 border rounded" required />
+                </div>
+
+                <button class="w-full bg-green-600 text-white py-2 rounded">Register</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Firebase + Register.js + Login.js -->
+    <script type="module">
+
+        /* ---------------------- Firebase Setup --------------------------- */
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword 
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            getDoc 
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAq5Ee739s0FFZ1wYmgGRSrn5Ht8YFdArU",
+            authDomain: "temp-8fdf1.firebaseapp.com",
+            projectId: "temp-8fdf1",
+            storageBucket: "temp-8fdf1.firebasestorage.app",
+            messagingSenderId: "937417631112",
+            appId: "1:937417631112:web:0840568644c3f63e42463d",
+            measurementId: "G-7VRC5T7X0F"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        /* ---------------------- Registration --------------------------- */
+
+        document.getElementById("registration-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const firstName = document.getElementById("firstName").value;
+            const lastName = document.getElementById("lastName").value;
+            const email = document.getElementById("reg-email").value;
+            const phone = document.getElementById("phone").value;
+            const password = document.getElementById("reg-password").value;
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                await setDoc(doc(db, "Users", user.uid), {
+                    firstName,
+                    lastName,
+                    email,
+                    phone
+                });
+
+                alert("Registration Successful!");
+            } 
+            catch (error) {
+                alert(error.message);
+            }
+        });
+
+        /* ---------------------- Login --------------------------- */
+
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById("login-email").value;
+            const password = document.getElementById("login-password").value;
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                const userRef = doc(db, "Users", user.uid);
+                const userSnap = await getDoc(userRef);
+
+                if (userSnap.exists()) {
+                    const data = userSnap.data();
+                    alert("Welcome " + data.firstName);
+                }
+
+            } 
+            catch (error) {
+                alert(error.message);
+            }
+        });
+
+        /* ---------------------- Modals --------------------------- */
+
+        window.showLogin = () => {
+            document.getElementById("login-modal").classList.remove("hidden");
+        };
+
+        window.showRegistration = () => {
+            document.getElementById("registration-modal").classList.remove("hidden");
+        };
+
+    </script>
+
+</body>
+
+</html>
